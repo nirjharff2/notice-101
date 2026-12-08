@@ -212,13 +212,12 @@ The [GitHub Actions workflow](.github/workflows/quality.yml) exposes the aggrega
 **Quality gate** check. The [first remote run](https://github.com/nirjharff2/notice-101/actions/runs/48086591681)
 passed on published commit `fd5f70dd589c662a4efe600703b88b184e59f3b2`: all four jobs
 succeeded, including **46 tests**, clean analysis, **95.56%** core coverage, and
-the release web build. The saved protection rule for `main` requires a pull
-request, the **Quality gate** check from GitHub Actions, an up-to-date branch,
-and resolved review conversations. Administrators cannot bypass the rule;
-force pushes and deletion are disabled. Required human approvals are set to
-**zero**; passing automated checks is not human approval. The
+the release web build. Fresh GitHub settings and public API checks subsequently
+found no active branch protection for `main`. The automated checks run, but
+GitHub is not currently configured to require them before merging. Restoring
+required-check enforcement awaits the repository owner's preference. The
 [quality-gate guide](docs/QUALITY_GATES.md#observed-protection-for-main) records
-the verified settings and their limits.
+the observed state and recommended configuration.
 
 [Independent review findings and resolutions](docs/REVIEW.md) document the code
 review. The deterministic automated review is a policy check; it does not replace

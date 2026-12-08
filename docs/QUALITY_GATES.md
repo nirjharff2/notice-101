@@ -56,11 +56,17 @@ Requiring one approving review is appropriate when another maintainer is availab
 
 ### Observed protection for main
 
-The delivery owner created the classic branch-protection rule and verified its
-saved settings at [the repository's branch settings](https://github.com/nirjharff2/notice-101/settings/branches).
-GitHub confirmed that the rule was created and applies to one branch, `main`.
+The initial creation screen confirmed a classic rule for `main`. A subsequent
+fresh inspection of [the repository's branch settings](https://github.com/nirjharff2/notice-101/settings/branches)
+showed no saved rule. The public branch API independently returned
+`protected: false`, and its protected-branch listing was empty. The current
+observed state is therefore **no active branch protection**; the creation banner
+is not evidence of continuing enforcement. Restoring protection awaits the
+repository owner's preference.
 
-| Setting | Verified configuration |
+The recommended configuration, if protection is restored, is:
+
+| Setting | Recommended configuration |
 | --- | --- |
 | Pull request before merging | Required |
 | Required status check | **Quality gate**, with GitHub Actions as the expected source |
@@ -77,10 +83,12 @@ completed successfully on the initial published snapshot
 **Release web build**, and **Quality gate** all passed. The test job reported 46
 passing tests, clean analysis, and 95.56% core line coverage.
 
-These are observed settings and results for the public repository. They do not
-establish human approval or the result of a later pull request. Future changes
-must pass the required check before merging, and a maintainer should review any
-subsequent change to the protection rule.
+The successful run is verified evidence for that commit. It does not establish
+human approval, active required-check enforcement, or the result of a later pull
+request. Until protection is restored, maintainers must inspect all check
+conclusions before merging; GitHub does not enforce the recommended settings
+above. The delivery documentation is submitted as a pull request and checked
+before merge.
 
 The workflow stores its review/coverage reports for 30 days and the web build for 14 days. It builds an artifact; it does not deploy a public website.
 

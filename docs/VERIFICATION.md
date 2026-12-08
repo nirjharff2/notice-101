@@ -85,9 +85,9 @@ reachability or a production network service.
 
 The public repository has been created and populated. The delivery owner verified
 that the [first GitHub Actions run](https://github.com/nirjharff2/notice-101/actions/runs/48086591681)
-completed successfully and separately inspected the saved branch-protection rule
-for `main`. The remote result and live settings are recorded below; they were
-verified independently of the earlier local gate.
+completed successfully. A subsequent settings refresh and public API checks found
+no active protection for `main`. The remote result and observed settings are
+recorded below; they were verified independently of the earlier local gate.
 
 ## Publication and commit history
 
@@ -125,10 +125,11 @@ The local quality gate ran against original commit `8dfdddd0bcd50b27c68e70c51776
 | Analyze and test | Completed successfully; 46 tests passed, no analysis issues, 95.56% core coverage (237/248 lines; minimum 80%) |
 | Release web build | Completed successfully |
 | Quality gate | Completed successfully after all three prerequisite jobs succeeded |
-| Required-check branch protection | Saved classic `main` rule verified through the repository settings; details below |
+| Required-check branch protection | No active rule found on the subsequent settings refresh; public API reports `protected: false`. Restoring enforcement awaits the owner's preference |
 
 The [machine-readable remote result](verification/github-actions.json) records
-the published tree, run, job conclusions, test count, coverage, and saved rule.
+the published tree, run, job conclusions, test count, coverage, and observed
+branch-protection state.
 
 The delivery owner inspected the remote run and the **Analyze and test** job
 `147548644973`. Its logs report 46 passing tests, `No issues found`, and a passing
@@ -136,11 +137,12 @@ The delivery owner inspected the remote run and the **Analyze and test** job
 `2026-12-08T14:54:52Z`. This is the successful initial publication run, not a claim
 that later documentation commits have already passed or merged.
 
-The saved [branch-protection settings](https://github.com/nirjharff2/notice-101/settings/branches)
-apply to `main` and require a pull request, **Quality gate** specifically from
-GitHub Actions, an up-to-date branch, and resolved review conversations.
-Administrators cannot bypass these requirements, and force pushes and deletion
-are disabled. Required human approvals are set to **zero**. The rule enforces
-automated checks but does not assert human approval of a change. The
+The initial creation banner confirmed a classic rule for `main`, but a fresh
+inspection of [branch settings](https://github.com/nirjharff2/notice-101/settings/branches)
+found no saved rule. Independent public API calls also returned `protected: false`
+and an empty protected-branch list. Accordingly, this delivery does not claim
+that GitHub currently enforces required checks. Restoring the rule awaits the
+repository owner's preference. The
 [quality-gate guide](QUALITY_GATES.md#observed-protection-for-main) records the
-observed configuration.
+observed state and recommended configuration. Passing CI does not constitute
+human approval.

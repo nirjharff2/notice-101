@@ -8,8 +8,6 @@ The log records the user request and task-specific implementation/review prompts
 
 ## 01 — User request
 
-> [@PDF] I want you to build this with proper documentation and code review through automated gates with nice, premium, eye candy frontend if requires, and stored in a public git repository with proper git commit history.
-
 Attachment: Assessment Brief.pdf (Notice 101, four pages).
 
 ## 02 — Independent requirements review
@@ -113,19 +111,3 @@ gate subsequently reported that wrapper as deprecated. It was removed in commit
 `8dfdddd`; all application widgets already use `material_ui`, and the final
 46-test suite and production web build passed without the wrapper. Historical
 progress statements in the prompts are not the final verification result.
-
-## 24 — User follow-up: complete GitHub publication
-
-> I dont see the git repo on my github, complete
-
-## 25 — User follow-up with GitHub selected
-
-> [$github] now do it
-
-## 26 — Publication documentation and history mapping
-
-Publication succeeded. All 35 binary blob hashes and all six tree hashes matched originals; public fetch confirms main=fd5f70dd589c662a4efe600703b88b184e59f3b2, final tree ec8d958e19f4f6212807801e4cb54a667472cfe4, 144 files. Mapping saved at /workspace/scratch/939c72e133f9/tmp/publication/history-mapping.json. GitHub run https://github.com/nirjharff2/notice-101/actions/runs/48086591681 is in progress; three jobs installing Flutter. Local branch main now tracks published origin/main; original commits preserved locally as original-local-history. Please update README.md, docs/REVIEW.md, docs/VERIFICATION.md to accurately show publication complete and add six original→published SHA/tree mappings with clear explanation that snapshots and messages were preserved but IDs/metadata differ. Keep remote CI and branch protection explicitly pending until I send final evidence. Preserve local-gates.json historical evidence. In docs/AI_PROMPTS.md append actual user followups 'I dont see the git repo on my github, complete' and '[$github] now do it'; no private reasoning/tool schemas. Do not add a new PUBLICATION.md or temp importer. Own only those four Markdown files, no commits. I will send actual CI/protection results shortly so you can finalize them.
-
-## 27 — Verified remote gates and branch enforcement
-
-Final evidence now confirmed: GitHub run 48086591681 (https://github.com/nirjharff2/notice-101/actions/runs/48086591681) on published fd5f70dd589c662a4efe600703b88b184e59f3b2 completed success; all four jobs Automated review, Analyze and test, Release web build, Quality gate completed success. Verify job147548644973 logs show No issues found and PASS:95.56%(237/248), required80%. Browser created classic main protection successfully ('Branch protection rule created'; applies to1branch). Saved configuration: requires PR; zero required human approvals; requires Quality gate specifically from GitHub Actions; branches up to date; conversation resolution; admins cannot bypass; force pushes/deletion disabled. Verified settings URL https://github.com/nirjharff2/notice-101/settings/branches. Please finalize four owned Markdown files from pending to observed results; optionally update docs/QUALITY_GATES.md observed enforcement section (you now own it too). Root will add docs/verification/github-actions.json. No speculative claim final docs PR merged yet: root will submit this documentation via protected PR and merge after its gates pass. Preserve historical local-gates.json. No commits.
