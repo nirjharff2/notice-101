@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "threshold": 80.0,
+  "percent": 95.56451612903226,
+  "covered": 237,
+  "lines": 248,
+  "missing_sources": [],
+  "files": [
+    {
+      "file": "lib/features/notices/data/dio_notice_repository.dart",
+      "covered": 29,
+      "lines": 32
+    },
+    {
+      "file": "lib/features/notices/data/mock_notice_api_adapter.dart",
+      "covered": 88,
+      "lines": 89
+    },
+    {
+      "file": "lib/features/notices/data/network_status.dart",
+      "covered": 3,
+      "lines": 8
+    },
+    {
+      "file": "lib/features/notices/data/read_state_store.dart",
+      "covered": 17,
+      "lines": 18
+    },
+    {
+      "file": "lib/features/notices/presentation/notices_controller.dart",
+      "covered": 100,
+      "lines": 101
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": {
+    "handwritten_dart_files": 20,
+    "features": 1,
+    "translation_keys_per_locale": 66,
+    "literal_translation_references": 32,
+    "mock_notices": 12,
+    "repository_files_checked": 144
+  },
+  "issues": [],
+  "scope": "Deterministic project policy checks; not a security audit."
+}

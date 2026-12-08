@@ -1,0 +1,61 @@
+{
+  "verifiedAt": "2026-12-08T14:17:54.615Z",
+  "browser": "158.0.8127.107",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "deviceScaleFactor": 2,
+  "platform": "Flutter web, mobile browser viewport emulation; no native-device claim",
+  "checks": [
+    {
+      "name": "loading and list",
+      "passed": true,
+      "detail": "Five-second behavior is also asserted at 4.9 seconds in widget tests."
+    },
+    {
+      "name": "inline open and successful save",
+      "passed": true
+    },
+    {
+      "name": "read status survives browser app restart",
+      "passed": true
+    },
+    {
+      "name": "save failure rolls back and Retry succeeds",
+      "passed": true
+    },
+    {
+      "name": "actual browser offline and reconnect recovery",
+      "passed": true,
+      "detail": "Network emulation changed navigator.onLine; the debug offline switch was not used."
+    },
+    {
+      "name": "empty API response and recovery",
+      "passed": true
+    },
+    {
+      "name": "global bulk read and caught-up state",
+      "passed": true
+    },
+    {
+      "name": "English, Bangla, light and dark rendering",
+      "passed": true
+    },
+    {
+      "name": "bulk read, language and theme survive browser restart",
+      "passed": true
+    },
+    {
+      "name": "30-second real-time browser recording",
+      "passed": true,
+      "detail": "208 captured frames, encoded as a 30 fps MP4."
+    },
+    {
+      "name": "no JavaScript runtime errors or external app requests",
+      "passed": true
+    }
+  ],
+  "screenshotCount": 10,
+  "recording": "docs/demo/notice101-30s.mp4"
+}

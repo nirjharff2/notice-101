@@ -1,0 +1,29 @@
+{
+  "verified_at": "2026-12-08T14:12:22.576951+00:00",
+  "source_commit": "8dfdddd0bcd50b27c68e70c51776064d8f6079b5",
+  "flutter": "3.50.2",
+  "dart": "3.14.2",
+  "command": "bash tool/quality_gate.sh",
+  "exit_code": 0,
+  "format": "pass",
+  "analysis": "No issues found",
+  "generated_code": "fresh; no changes after regeneration",
+  "project_review": "pass; zero findings",
+  "tests": {
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "data": 19,
+    "controller": 15,
+    "widget": 12
+  },
+  "core_line_coverage": {
+    "covered": 237,
+    "total": 248,
+    "percent": 95.56,
+    "threshold_percent": 80
+  },
+  "release_web_build": "pass; local renderer resources; demo controls disabled",
+  "remote_github_workflow": "not yet run; repository creation requires sign-in",
+  "native_android_ios": "not built or device-tested in this environment"
+}

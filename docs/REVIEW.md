@@ -1,6 +1,6 @@
 # Independent implementation review
 
-Review date: 2026-12-08. This record covers an independent, AI-assisted source review of the Notice 101 implementation. The reviewer examined files separately from the implementation tasks and reported concrete defects to the implementers. Validation results below distinguish observed report files and implementation-team test results from the final consolidated gate. This is not a human approval or a penetration test.
+Review date: 2026-12-08. This record covers an independent, AI-assisted source review of the Notice 101 implementation. The reviewer examined files separately from the implementation tasks and reported concrete defects to the implementers. Validation results below distinguish the reviewer's source inspection and report-file inspection from runtime checks executed by the delivery team. The final local gate and browser capture passed; public repository publication, remote Actions execution, and branch protection remain pending GitHub sign-in. This is not a human approval or a penetration test.
 
 ## Reviewed areas
 
@@ -17,13 +17,13 @@ Review date: 2026-12-08. This record covers an independent, AI-assisted source r
 
 ### R1 — A snackbar retry could be silently discarded during refresh
 
-**Priority:** High. **Status:** Fixed; the controller regression suite passed in a separate run reported by the implementation owner.
+**Priority:** High. **Status:** Fixed; the controller regression passed within the final local gate reported by the delivery owner.
 
 Start a single-notice save, pull to refresh while that save is pending, then fail the save. The rollback snackbar is displayed while the refresh is waiting or fetching. Previously, pressing Retry called `_markRead()`, whose `refreshing` guard returned without making a request. The snackbar action dismissed the message, leaving the original operation untried. A stale snackbar could encounter the same problem behind other conflicting work.
 
 `retrySave()` now waits for the active load and tracked writes to settle before replaying the action captured by the failure. It checks provider lifetime after waiting, attempts load recovery if the board is in an error state, and preserves the original single-notice ID or bulk operation. Existing in-flight guards still prevent duplicate requests.
 
-The controller test named **“snackbar Retry waits behind refresh instead of silently dropping the save”** in `test/notices_controller_test.dart` recreates the overlap using controlled futures. It checks that Retry does not issue a premature save and then issues the captured save after refresh completes. The reviewer inspected the final implementation and test assertions. The implementation owner reported all fifteen controller tests passing; the final consolidated gate was still pending when this record was updated.
+The controller test named **“snackbar Retry waits behind refresh instead of silently dropping the save”** in `test/notices_controller_test.dart` recreates the overlap using controlled futures. It checks that Retry does not issue a premature save and then issues the captured save after refresh completes. The reviewer inspected the final implementation and test assertions. The delivery owner reported the final consolidated local gate passing at application source commit `8dfdddd0bcd50b27c68e70c51776064d8f6079b5`, including all fifteen controller tests and 46 tests in total; the reviewer inspected the corresponding persisted gate report.
 
 ### R2 — A pending card still exposed an enabled action
 
@@ -45,7 +45,7 @@ The automated review found `app_name` referenced by `notice_app.dart` without a 
 
 ### R5 — Material UI migration required matching localization wiring
 
-**Priority:** Medium. **Status:** Fixed during integration; language/theme widget checks passed in the interface team's separate run.
+**Priority:** Medium. **Status:** Fixed during integration; the final local gate and browser language/theme scenarios passed according to the delivery owner's reports.
 
 Integration with the pinned Flutter 3.50 SDK required the current `material_ui` imports and the corresponding localization setup. The final `NoticeApp` includes `GlobalMaterialLocalizations.delegates` alongside the application localization delegates without a deprecated compatibility wrapper. The final aggregate gate flagged the temporary bridge itself as deprecated; removing it was safe because every application widget already imports `material_ui`. The reviewer inspected that final wiring. The interface implementer reported successful Bangla and dark-mode widget scenarios, and the integration owner reported clean analysis. This was an integration finding, not an additional defect discovered by the independent source reviewer.
 
@@ -69,13 +69,16 @@ The final queued-retry implementation was reread after the fix. It waits for tra
 
 | Evidence | Status and provenance |
 | --- | --- |
-| Repository/data tests | Implementation owner reported nineteen passing tests in a separate run |
-| Controller tests | Implementation owner reported fifteen passing tests, including the refresh/retry regression |
-| Interface widget tests | Interface team reported twelve passing scenarios, including Bangla and dark mode |
-| Static analysis | Integration owner reported verified `No issues found!` output |
+| Repository/data tests | Delivery owner reported nineteen passing tests within the final local gate |
+| Controller tests | Delivery owner reported fifteen passing tests, including the refresh/retry regression, within the final local gate |
+| Interface widget tests | Delivery owner reported twelve passing scenarios, including Bangla and dark mode, within the final local gate |
+| Static analysis | Final local gate reports `No issues found`; formatting and generated-code freshness checks also passed |
 | Automated policy review | Reviewer read `build/reports/review.json`: passed, zero findings, twelve fixture notices, matching locale inventory |
 | Core coverage | Reviewer read `build/reports/coverage.json`: 237/248 lines covered, 95.56%, above the 80% threshold; no missing core source records |
-| Final consolidated gate and visual capture | In progress with the delivery owner at this update; no final-gate or physical-device result is claimed here |
+| Final consolidated local gate | Delivery owner reported exit code 0 at source commit `8dfdddd0bcd50b27c68e70c51776064d8f6079b5`; reviewer read `docs/verification/local-gates.json`, including the passing production web build with demo controls disabled |
+| Browser capture | Delivery owner reported all eleven browser assertions passing; reviewer read `docs/verification/browser.json`, including actual browser offline/reconnect recovery and persistence after app reload |
+| Screenshots and recording | Delivery owner reported ten state screenshots and a verified 30.000-second MP4; reviewer confirmed the artifact files exist. Captures use a 390 × 844 mobile browser viewport at device scale 2, not a physical phone |
+| Public Git repository and remote enforcement | Publication, GitHub Actions execution, and branch-protection verification remain pending GitHub sign-in; no remote success is claimed |
 
 ## Review and validation boundaries
 
@@ -83,6 +86,6 @@ The final queued-retry implementation was reread after the fix. It waits for tra
 
 The tool scripts were separately checked for Dart analysis, shell/YAML syntax, and coverage-gate behavior using small synthetic LCOV fixtures. Those tooling checks are distinct from the application's test suite and release compilation. The aggregate **Quality gate** can report success only after its upstream jobs actually succeed.
 
-The delivery owner must update the delivery evidence after running the full gate and inspecting the final captures. Physical-device behavior, actual disconnected-network recovery, final rendered layout, contrast, and the thirty-second recording require their own observed results. A phone-sized browser capture must be labeled as such; it is not a physical-device test. The separate widget results above are not a substitute for those observations.
+The delivery owner's final local gate and capture results are recorded in [the verification documentation](VERIFICATION.md), [the gate report](verification/local-gates.json), and [the browser report](verification/browser.json). The independent reviewer inspected the reports and confirmed artifact presence; the reviewer did not rerun the full suite, independently watch the recording, or repeat the browser capture. Actual browser network emulation verified offline/reconnect recovery, and the browser runs verified saved state after reload. Physical-device behavior, native Android/iOS compilation, and real assistive-technology sessions remain outside the delivered evidence. A phone-sized browser capture is not a physical-device test.
 
 Before merging future changes, obtain a human review when an additional maintainer is available and confirm the repository's live branch-protection settings. Workflow files and an AI-assisted review record do not themselves enforce a GitHub approval requirement.
