@@ -1,0 +1,35 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/doc/api/
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+**/android/.gradle/
+**/android/captures/
+**/android/local.properties
+**/android/key.properties
+**/android/gradle/wrapper/gradle-wrapper.jar
+*.jks
+*.keystore
+# Tools / local evidence
+.idea/
+.vscode/
+.DS_Store
+*.iml
+*.log
+.env
+.env.*
+!.env.example
+node_modules/
+playwright-report/
+test-results/
