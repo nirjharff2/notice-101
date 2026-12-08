@@ -1,0 +1,124 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM. Bring your practice notebook and join a few minutes early. Your classroom link stays the same.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে। অনুশীলনের খাতা সঙ্গে রাখুন এবং কয়েক মিনিট আগে যোগ দিন। ক্লাসরুমের লিংক অপরিবর্তিত থাকবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday. Regular classes resume on Tuesday. Enjoy a restful break.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে। মঙ্গলবার থেকে নিয়মিত ক্লাস চলবে। ছুটির দিনটি ভালো কাটুক।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early with your student ID, pen, and calculator. The test covers chapters 3 to 5.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। শিক্ষার্থী পরিচয়পত্র, কলম ও ক্যালকুলেটর নিয়ে ১০ মিনিট আগে প্রস্তুত থাকুন। পরীক্ষায় ৩ থেকে ৫ নম্বর অধ্যায় থাকবে।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features. This fictional announcement is part of the Notice 101 demo; no download is required.",
+      "body_bn": "সর্বশেষ সংশোধন ও নতুন সুবিধা পেতে অ্যাপ আপডেট করুন। এটি নোটিশ ১০১ ডেমোর একটি কাল্পনিক ঘোষণা; কিছু ডাউনলোড করতে হবে না।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available. Revisit the discussion on essay structure and complete the short practice exercise before your next class.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে। রচনার গঠন নিয়ে আলোচনা আবার দেখুন এবং পরের ক্লাসের আগে সংক্ষিপ্ত অনুশীলনটি শেষ করুন।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Your exam routine is ready",
+      "title_bn": "পরীক্ষার সময়সূচি প্রস্তুত",
+      "body_en": "The practice exam week begins on Sunday. Mathematics is at 10 AM, English on Tuesday at 10 AM, and Science on Thursday at 10 AM. Plan small revision sessions between exams.",
+      "body_bn": "রবিবার থেকে অনুশীলনী পরীক্ষার সপ্তাহ শুরু হবে। গণিত রবিবার সকাল ১০টায়, ইংরেজি মঙ্গলবার সকাল ১০টায় এবং বিজ্ঞান বৃহস্পতিবার সকাল ১০টায়। পরীক্ষার মাঝে অল্প সময় করে পড়া ঝালিয়ে নিন।",
+      "published_at": "08:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "A little help with algebra",
+      "title_bn": "বীজগণিতে একটু সহায়তা",
+      "body_en": "Join an optional algebra help session on Wednesday at 3 PM. Bring one question you would like to work through. Everyone is welcome, wherever you are in your practice.",
+      "body_bn": "বুধবার বিকাল ৩টায় বীজগণিতের ঐচ্ছিক সহায়তা ক্লাসে যোগ দিন। সমাধান করতে চান এমন একটি প্রশ্ন নিয়ে আসুন। অনুশীলনে যেখানেই থাকুন, সবাই অংশ নিতে পারবেন।",
+      "published_at": "08:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "The reading corner is open",
+      "title_bn": "পাঠাগারের কোণটি খোলা আছে",
+      "body_en": "Our quiet reading corner is open from 9 AM to 4 PM on class days. Borrow one book at a time and return it within a week so another student can enjoy it too.",
+      "body_bn": "ক্লাসের দিনগুলোতে আমাদের নিরিবিলি পাঠাগার সকাল ৯টা থেকে বিকাল ৪টা পর্যন্ত খোলা থাকে। একবারে একটি বই নিন এবং এক সপ্তাহের মধ্যে ফেরত দিন, যাতে অন্য শিক্ষার্থীও পড়তে পারে।",
+      "published_at": "08:00:00",
+      "is_read": false
+    },
+    {
+      "id": "n_009",
+      "category": "classes",
+      "title_en": "Science project check-in",
+      "title_bn": "বিজ্ঞান প্রকল্পের অগ্রগতি আলোচনা",
+      "body_en": "Bring your project outline to Friday's Science class. A simple sketch and a few notes are enough. We will share ideas in small groups and help each other choose the next step.",
+      "body_bn": "শুক্রবারের বিজ্ঞান ক্লাসে আপনার প্রকল্পের রূপরেখা নিয়ে আসুন। একটি সাধারণ আঁকা ছবি ও কয়েকটি নোটই যথেষ্ট। ছোট দলে আলোচনা করে আমরা একে অন্যকে পরের ধাপ ঠিক করতে সাহায্য করব।",
+      "published_at": "07:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "exams",
+      "title_en": "Practice test feedback",
+      "title_bn": "অনুশীলনী পরীক্ষার মতামত",
+      "body_en": "Feedback for Practice Test 1 is ready. Review your teacher's notes before attempting the questions again. Progress matters more than getting everything right the first time.",
+      "body_bn": "অনুশীলনী পরীক্ষা ১-এর মতামত প্রস্তুত। প্রশ্নগুলোর আবার উত্তর দেওয়ার আগে শিক্ষকের নোটগুলো পড়ুন। প্রথমবারেই সব সঠিক করার চেয়ে উন্নতি করাটাই বেশি গুরুত্বপূর্ণ।",
+      "published_at": "07:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Share a suggestion",
+      "title_bn": "আপনার পরামর্শ জানান",
+      "body_en": "Have an idea that could make our classroom better? Share it with your class representative this week. Small, thoughtful suggestions can make a big difference to everyone's day.",
+      "body_bn": "আমাদের ক্লাসরুম আরও ভালো করার কোনো ধারণা আছে? এই সপ্তাহে আপনার শ্রেণি প্রতিনিধিকে জানান। ছোট, সুন্দর পরামর্শও সবার দিনকে অনেক ভালো করে তুলতে পারে।",
+      "published_at": "07:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "title_en": "Welcome to your notice board",
+      "title_bn": "আপনার নোটিশ বোর্ডে স্বাগতম",
+      "body_en": "This is your space for class updates, exam reminders, and everyday school news. Open a notice to read more. Your read notices stay saved on this device, so you can pick up where you left off.",
+      "body_bn": "ক্লাসের খবর, পরীক্ষার অনুস্মারক ও বিদ্যালয়ের দৈনন্দিন ঘোষণার জন্য এটি আপনার জায়গা। বিস্তারিত পড়তে একটি নোটিশ খুলুন। পড়া নোটিশগুলো এই ডিভাইসে সংরক্ষিত থাকবে, যাতে পরে সেখান থেকেই শুরু করতে পারেন।",
+      "published_at": "07:00:00",
+      "is_read": true
+    }
+  ]
+}
