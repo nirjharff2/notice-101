@@ -27,8 +27,6 @@ class NoticeApp extends ConsumerWidget {
       ...context.localizationDelegates,
       ...GlobalMaterialLocalizations.delegates,
     ],
-    builder: (context, child) =>
-        MaterialUiCompatibilityBridge(child: child ?? const SizedBox.shrink()),
     routerConfig: _router,
   );
 }

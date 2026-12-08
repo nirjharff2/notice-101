@@ -47,7 +47,7 @@ The automated review found `app_name` referenced by `notice_app.dart` without a 
 
 **Priority:** Medium. **Status:** Fixed during integration; language/theme widget checks passed in the interface team's separate run.
 
-Integration with the pinned Flutter 3.50 SDK required the current `material_ui` imports and the corresponding localization setup. The final `NoticeApp` includes `GlobalMaterialLocalizations.delegates` alongside the application localization delegates and wraps routed content in `MaterialUiCompatibilityBridge`. The reviewer inspected that final wiring. The interface implementer reported successful Bangla and dark-mode widget scenarios, and the integration owner reported clean analysis. This was an integration finding, not an additional defect discovered by the independent source reviewer.
+Integration with the pinned Flutter 3.50 SDK required the current `material_ui` imports and the corresponding localization setup. The final `NoticeApp` includes `GlobalMaterialLocalizations.delegates` alongside the application localization delegates without a deprecated compatibility wrapper. The final aggregate gate flagged the temporary bridge itself as deprecated; removing it was safe because every application widget already imports `material_ui`. The reviewer inspected that final wiring. The interface implementer reported successful Bangla and dark-mode widget scenarios, and the integration owner reported clean analysis. This was an integration finding, not an additional defect discovered by the independent source reviewer.
 
 ## Source-level conclusions
 
