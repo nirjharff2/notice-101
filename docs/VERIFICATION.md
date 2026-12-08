@@ -3,8 +3,11 @@
 ## Local quality gate
 
 `bash tool/quality_gate.sh` completed successfully on Flutter 3.50.2 / Dart 3.14.2.
-The exact application source commit and machine-readable results are in
-[`verification/local-gates.json`](verification/local-gates.json).
+The exact original local application source commit and machine-readable results
+are in [`verification/local-gates.json`](verification/local-gates.json). That file
+remains the timestamped historical local-run record, including its then-pending
+remote workflow status. Current publication and remote verification status are
+recorded below.
 
 | Gate | Observed result |
 |---|---|
@@ -80,6 +83,64 @@ physical-device tests, and real assistive-technology sessions were not performed
 in this environment. Browser connection availability is not a claim of Internet
 reachability or a production network service.
 
-GitHub Actions execution and branch-protection enforcement require the public
-repository to be created and configured. The included workflow and passing local
-gate are not presented as proof that server-side branch protection is active.
+The public repository has been created and populated. The delivery owner verified
+that the [first GitHub Actions run](https://github.com/nirjharff2/notice-101/actions/runs/48086591681)
+completed successfully and separately inspected the saved branch-protection rule
+for `main`. The remote result and live settings are recorded below; they were
+verified independently of the earlier local gate.
+
+## Publication and commit history
+
+The completed project is public at [nirjharff2/notice-101](https://github.com/nirjharff2/notice-101). The initial publication snapshot is [`fd5f70dd589c662a4efe600703b88b184e59f3b2`](https://github.com/nirjharff2/notice-101/commit/fd5f70dd589c662a4efe600703b88b184e59f3b2), with 144 files and tree `ec8d958e19f4f6212807801e4cb54a667472cfe4`. Later documentation updates are separate commits.
+
+Publication replayed the six development commits through the Git data API after one repository-initialization commit. The original messages and their order were retained, with an `Original-local-commit` trailer added to each. The source snapshots are byte-for-byte equivalent: all six tree hashes and all 35 uploaded binary blob hashes matched their local originals. Commit IDs and author/committer metadata differ because the published commits have new parents and were created by the connected GitHub account. This is a replay of the meaningful history, not an unchanged-hash import.
+
+| Step | Original local commit | Published commit | Verified identical tree |
+| --- | --- | --- | --- |
+| 1 | `3f0c0b85c0f6ff60eabed7be352e74b674cd8297` | [`3dc237268bee4253ac0bfe606c968c6b761ceca3`](https://github.com/nirjharff2/notice-101/commit/3dc237268bee4253ac0bfe606c968c6b761ceca3) | `b34fc18bb992b98db9bfb358cfef5e1dd9a55f99` |
+| 2 | `be9f0b468c6898aa748cb41d7d77ab89ec36ae86` | [`d2fd167d821b34b9a7847166c1b8765790cbc574`](https://github.com/nirjharff2/notice-101/commit/d2fd167d821b34b9a7847166c1b8765790cbc574) | `1dc433d30abac1034e29f7b487ae9f7db81d8dc5` |
+| 3 | `7c4f4156bbb0f019f81b299f8f7fa10cac142b4b` | [`35159b405171e8dd7539dc53bf8ba31142d86d08`](https://github.com/nirjharff2/notice-101/commit/35159b405171e8dd7539dc53bf8ba31142d86d08) | `9c9957f80889a0a924f110e8a74c0577a5290cad` |
+| 4 | `e0a0d76bbb46238b48917cfa103d5eaa4c590552` | [`4c552a9a57bdf88a7c878df802ff0e1f9f090199`](https://github.com/nirjharff2/notice-101/commit/4c552a9a57bdf88a7c878df802ff0e1f9f090199) | `fcff6c68f7298cb9d4244d87c65522a1c41df017` |
+| 5 | `8dfdddd0bcd50b27c68e70c51776064d8f6079b5` | [`2f2f98165b417bffebd57c40334fc44b4c443d67`](https://github.com/nirjharff2/notice-101/commit/2f2f98165b417bffebd57c40334fc44b4c443d67) | `e4e64edfe173a7773b5c9bc7c09a65262708dc1a` |
+| 6 | `afce72b0343a4b90ab5dbd47b0deb9007bf63fb5` | [`fd5f70dd589c662a4efe600703b88b184e59f3b2`](https://github.com/nirjharff2/notice-101/commit/fd5f70dd589c662a4efe600703b88b184e59f3b2) | `ec8d958e19f4f6212807801e4cb54a667472cfe4` |
+
+The six commit subjects, in the same order, are:
+
+1. `docs: define assessment acceptance criteria and Flutter foundation`
+2. `feat: add persistent mock notice repository and transactional read saves`
+3. `feat: deliver polished bilingual notice board with optimistic recovery`
+4. `ci: gate changes on review, analysis, behavior, coverage and release build`
+5. `fix: finish Material migration without deprecated compatibility wrappers`
+6. `docs: publish visual evidence, reproduction guide and AI prompt log`
+
+The local quality gate ran against original commit `8dfdddd0bcd50b27c68e70c51776064d8f6079b5`. Its public equivalent is [`2f2f98165b417bffebd57c40334fc44b4c443d67`](https://github.com/nirjharff2/notice-101/commit/2f2f98165b417bffebd57c40334fc44b4c443d67); both reference tree `e4e64edfe173a7773b5c9bc7c09a65262708dc1a`. The following delivery commit adds documentation, captured evidence, and browser reproduction tooling without changing the application source, tests, dependencies, or quality workflow.
+
+### Verified remote publication run
+
+| Item | Status |
+| --- | --- |
+| Public repository and initial publication | Verified by the delivery owner; exact tree and binary checks passed |
+| GitHub Actions run | [48086591681](https://github.com/nirjharff2/notice-101/actions/runs/48086591681), completed successfully for `fd5f70dd589c662a4efe600703b88b184e59f3b2` |
+| Automated review | Completed successfully |
+| Analyze and test | Completed successfully; 46 tests passed, no analysis issues, 95.56% core coverage (237/248 lines; minimum 80%) |
+| Release web build | Completed successfully |
+| Quality gate | Completed successfully after all three prerequisite jobs succeeded |
+| Required-check branch protection | Saved classic `main` rule verified through the repository settings; details below |
+
+The [machine-readable remote result](verification/github-actions.json) records
+the published tree, run, job conclusions, test count, coverage, and saved rule.
+
+The delivery owner inspected the remote run and the **Analyze and test** job
+`147548644973`. Its logs report 46 passing tests, `No issues found`, and a passing
+95.56% coverage result. The run's completion update was recorded at
+`2026-12-08T14:54:52Z`. This is the successful initial publication run, not a claim
+that later documentation commits have already passed or merged.
+
+The saved [branch-protection settings](https://github.com/nirjharff2/notice-101/settings/branches)
+apply to `main` and require a pull request, **Quality gate** specifically from
+GitHub Actions, an up-to-date branch, and resolved review conversations.
+Administrators cannot bypass these requirements, and force pushes and deletion
+are disabled. Required human approvals are set to **zero**. The rule enforces
+automated checks but does not assert human approval of a change. The
+[quality-gate guide](QUALITY_GATES.md#observed-protection-for-main) records the
+observed configuration.

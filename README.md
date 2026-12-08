@@ -9,6 +9,8 @@ action. Successfully saved read flags survive an app restart on the same device.
 
 **English + বাংলা · Light + dark · One screen · Twelve fictional notices**
 
+**Public repository:** [nirjharff2/notice-101](https://github.com/nirjharff2/notice-101)
+
 ![Notice 101 in English, Bangla, and dark mode](docs/screenshots/overview.png)
 
 ## What it does
@@ -44,9 +46,11 @@ flutter doctor
 
 ### 2. Install dependencies and generate source
 
-From the repository root:
+Clone the public repository, then install and run the app:
 
 ```sh
+git clone https://github.com/nirjharff2/notice-101.git
+cd notice-101
 flutter pub get
 dart run build_runner build
 flutter run -d chrome
@@ -197,12 +201,24 @@ core line coverage** (237/248; minimum 80%), and a production web build with
 demo tools disabled. The suite includes 19 data tests, 15 controller tests,
 and 12 widget tests. See [the recorded gate result](docs/verification/local-gates.json).
 
+The public repository contains the six meaningful development commits replayed
+in their original order. File snapshots and original commit messages were
+preserved; published commit IDs and metadata differ, and each replayed commit
+includes an `Original-local-commit` trailer. All six tree hashes and all 35 binary
+blob hashes matched the originals. See the
+[complete history mapping](docs/VERIFICATION.md#publication-and-commit-history).
+
 The [GitHub Actions workflow](.github/workflows/quality.yml) exposes the aggregate
-**Quality gate** check. Remote workflow execution and server-side branch
-protection have not yet been verified because the public repository has not yet
-been published. A workflow file alone does not enforce merging rules. The
-[quality-gate guide](docs/QUALITY_GATES.md) describes the required live repository
-settings, report artifacts, check coverage, and limitations.
+**Quality gate** check. The [first remote run](https://github.com/nirjharff2/notice-101/actions/runs/48086591681)
+passed on published commit `fd5f70dd589c662a4efe600703b88b184e59f3b2`: all four jobs
+succeeded, including **46 tests**, clean analysis, **95.56%** core coverage, and
+the release web build. The saved protection rule for `main` requires a pull
+request, the **Quality gate** check from GitHub Actions, an up-to-date branch,
+and resolved review conversations. Administrators cannot bypass the rule;
+force pushes and deletion are disabled. Required human approvals are set to
+**zero**; passing automated checks is not human approval. The
+[quality-gate guide](docs/QUALITY_GATES.md#observed-protection-for-main) records
+the verified settings and their limits.
 
 [Independent review findings and resolutions](docs/REVIEW.md) document the code
 review. The deterministic automated review is a policy check; it does not replace

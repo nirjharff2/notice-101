@@ -54,6 +54,34 @@ For remote enforcement, the repository owner must configure a branch ruleset or 
 
 Requiring one approving review is appropriate when another maintainer is available. An automated policy report is not an approving review. Enforce rules for administrators too if the repository's ownership model permits it. Check the repository's live settings to confirm enforcement; these files cannot configure a server-side rule by themselves.
 
+### Observed protection for main
+
+The delivery owner created the classic branch-protection rule and verified its
+saved settings at [the repository's branch settings](https://github.com/nirjharff2/notice-101/settings/branches).
+GitHub confirmed that the rule was created and applies to one branch, `main`.
+
+| Setting | Verified configuration |
+| --- | --- |
+| Pull request before merging | Required |
+| Required status check | **Quality gate**, with GitHub Actions as the expected source |
+| Branch up to date before merging | Required |
+| Review conversations resolved | Required |
+| Required human approvals | Zero |
+| Administrator bypass | Disabled |
+| Force pushes | Disabled |
+| Branch deletion | Disabled |
+
+[Run 48086591681](https://github.com/nirjharff2/notice-101/actions/runs/48086591681)
+completed successfully on the initial published snapshot
+`fd5f70dd589c662a4efe600703b88b184e59f3b2`. **Automated review**, **Analyze and test**,
+**Release web build**, and **Quality gate** all passed. The test job reported 46
+passing tests, clean analysis, and 95.56% core line coverage.
+
+These are observed settings and results for the public repository. They do not
+establish human approval or the result of a later pull request. Future changes
+must pass the required check before merging, and a maintainer should review any
+subsequent change to the protection rule.
+
 The workflow stores its review/coverage reports for 30 days and the web build for 14 days. It builds an artifact; it does not deploy a public website.
 
 ## Independent implementation review
