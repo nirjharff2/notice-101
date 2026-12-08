@@ -1,6 +1,6 @@
 # Independent implementation review
 
-Review date: 2026-12-08. This record covers an independent, AI-assisted source review of the Notice 101 implementation. The reviewer examined files separately from the implementation tasks and reported concrete defects to the implementers. Validation results below distinguish the reviewer's source inspection and report-file inspection from runtime checks executed by the delivery team. The final local gate and browser capture passed; public repository publication, remote Actions execution, and branch protection remain pending GitHub sign-in. This is not a human approval or a penetration test.
+Review date: 2026-12-08. This record covers an independent, AI-assisted source review of the Notice 101 implementation. The reviewer examined files separately from the implementation tasks and reported concrete defects to the implementers. Validation results below distinguish the reviewer's source inspection and report-file inspection from runtime checks executed by the delivery team. The final local gate and browser capture passed, and [the public repository](https://github.com/nirjharff2/notice-101) has been published. The delivery owner verified a successful remote Actions run. Fresh UI and public API checks found no active protection for `main`; restoring required-check enforcement awaits the owner's preference. This is not a human approval or a penetration test.
 
 ## Reviewed areas
 
@@ -78,7 +78,13 @@ The final queued-retry implementation was reread after the fix. It waits for tra
 | Final consolidated local gate | Delivery owner reported exit code 0 at source commit `8dfdddd0bcd50b27c68e70c51776064d8f6079b5`; reviewer read `docs/verification/local-gates.json`, including the passing production web build with demo controls disabled |
 | Browser capture | Delivery owner reported all eleven browser assertions passing; reviewer read `docs/verification/browser.json`, including actual browser offline/reconnect recovery and persistence after app reload |
 | Screenshots and recording | Delivery owner reported ten state screenshots and a verified 30.000-second MP4; reviewer confirmed the artifact files exist. Captures use a 390 × 844 mobile browser viewport at device scale 2, not a physical phone |
-| Public Git repository and remote enforcement | Publication, GitHub Actions execution, and branch-protection verification remain pending GitHub sign-in; no remote success is claimed |
+| Public Git repository | Delivery owner reported verified publication at `fd5f70dd589c662a4efe600703b88b184e59f3b2`: 144 files, all 35 binary hashes and six historical tree hashes matched the originals |
+| Remote quality gate | Delivery owner verified [run 48086591681](https://github.com/nirjharff2/notice-101/actions/runs/48086591681) completed successfully on `fd5f70dd589c662a4efe600703b88b184e59f3b2`; all four jobs passed, with 46 tests, clean analysis, and 95.56% core coverage |
+| Branch enforcement | No active protection observed on the final settings refresh; public API reports `protected: false`. The required-check configuration in the quality-gate guide is a recommendation pending the owner's preference |
+
+The publication used Git data API replay, preserving the six file snapshots and original messages in order while creating new commit IDs and metadata. Each published commit carries an `Original-local-commit` trailer. The [full mapping](VERIFICATION.md#publication-and-commit-history) includes the local-gate snapshot `8dfdddd0bcd50b27c68e70c51776064d8f6079b5`, whose published equivalent is `2f2f98165b417bffebd57c40334fc44b4c443d67` with the identical tree. The reviewer inspected the saved mapping; publication integrity checks were executed and reported by the delivery owner.
+
+The delivery owner inspected the remote run and refreshed branch settings. The independent reviewer also queried the public branch API and confirmed that it classified `main` as unprotected. The reviewer did not administer the repository. The successful run concerns the published application snapshot; it does not claim that a subsequent documentation pull request has already passed or merged.
 
 ## Review and validation boundaries
 

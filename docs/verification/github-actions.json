@@ -1,0 +1,73 @@
+{
+  "repository": "https://github.com/nirjharff2/notice-101",
+  "verification_scope": "Initial complete delivery snapshot; later documentation changes have their own pull-request and main-branch workflow runs.",
+  "head_sha": "fd5f70dd589c662a4efe600703b88b184e59f3b2",
+  "tree_sha": "ec8d958e19f4f6212807801e4cb54a667472cfe4",
+  "workflow_run": {
+    "id": 48086591681,
+    "url": "https://github.com/nirjharff2/notice-101/actions/runs/48086591681",
+    "event": "push",
+    "conclusion": "success",
+    "completion_update_at": "2026-12-08T14:54:52Z"
+  },
+  "jobs": [
+    {
+      "id": 147548643844,
+      "name": "Release web build",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548644394,
+      "name": "Automated review",
+      "conclusion": "success"
+    },
+    {
+      "id": 147548644973,
+      "name": "Analyze and test",
+      "conclusion": "success"
+    },
+    {
+      "id": 147550316095,
+      "name": "Quality gate",
+      "conclusion": "success"
+    }
+  ],
+  "behavior_tests": {
+    "passed": 46,
+    "failed": 0,
+    "source": "Analyze and test job log: 46 tests passed."
+  },
+  "static_analysis": "No issues found",
+  "core_line_coverage": {
+    "covered": 237,
+    "total": 248,
+    "percent": 95.56,
+    "threshold_percent": 80
+  },
+  "publication_integrity": {
+    "development_snapshots": 6,
+    "verified_binary_blobs": 35,
+    "initial_delivery_files": 144,
+    "all_original_tree_hashes_matched": true,
+    "history_mapping_document": "docs/VERIFICATION.md"
+  },
+  "branch_protection": {
+    "verification": "Fresh settings refresh found no saved rule; independent public branch API returned protected:false and the protected-branch listing was empty. The initial creation banner is not continuing-enforcement evidence.",
+    "settings_url": "https://github.com/nirjharff2/notice-101/settings/branches",
+    "branch": "main",
+    "active": false,
+    "public_api_observed_at": "2026-12-08T15:04:29Z",
+    "restoration_status": "awaiting repository owner preference",
+    "recommended_configuration": {
+      "require_pull_request": true,
+      "required_approving_reviews": 0,
+      "required_status_check": "Quality gate",
+      "required_status_check_source": "GitHub Actions",
+      "require_up_to_date_branch": true,
+      "require_conversation_resolution": true,
+      "enforce_for_administrators": true,
+      "allow_force_pushes": false,
+      "allow_deletions": false
+    }
+  }
+}

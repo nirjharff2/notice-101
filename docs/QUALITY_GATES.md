@@ -54,6 +54,42 @@ For remote enforcement, the repository owner must configure a branch ruleset or 
 
 Requiring one approving review is appropriate when another maintainer is available. An automated policy report is not an approving review. Enforce rules for administrators too if the repository's ownership model permits it. Check the repository's live settings to confirm enforcement; these files cannot configure a server-side rule by themselves.
 
+### Observed protection for main
+
+The initial creation screen confirmed a classic rule for `main`. A subsequent
+fresh inspection of [the repository's branch settings](https://github.com/nirjharff2/notice-101/settings/branches)
+showed no saved rule. The public branch API independently returned
+`protected: false`, and its protected-branch listing was empty. The current
+observed state is therefore **no active branch protection**; the creation banner
+is not evidence of continuing enforcement. Restoring protection awaits the
+repository owner's preference.
+
+The recommended configuration, if protection is restored, is:
+
+| Setting | Recommended configuration |
+| --- | --- |
+| Pull request before merging | Required |
+| Required status check | **Quality gate**, with GitHub Actions as the expected source |
+| Branch up to date before merging | Required |
+| Review conversations resolved | Required |
+| Required human approvals | Zero |
+| Administrator bypass | Disabled |
+| Force pushes | Disabled |
+| Branch deletion | Disabled |
+
+[Run 48086591681](https://github.com/nirjharff2/notice-101/actions/runs/48086591681)
+completed successfully on the initial published snapshot
+`fd5f70dd589c662a4efe600703b88b184e59f3b2`. **Automated review**, **Analyze and test**,
+**Release web build**, and **Quality gate** all passed. The test job reported 46
+passing tests, clean analysis, and 95.56% core line coverage.
+
+The successful run is verified evidence for that commit. It does not establish
+human approval, active required-check enforcement, or the result of a later pull
+request. Until protection is restored, maintainers must inspect all check
+conclusions before merging; GitHub does not enforce the recommended settings
+above. The delivery documentation is submitted as a pull request and checked
+before merge.
+
 The workflow stores its review/coverage reports for 30 days and the web build for 14 days. It builds an artifact; it does not deploy a public website.
 
 ## Independent implementation review
