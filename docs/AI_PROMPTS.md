@@ -8,8 +8,6 @@ The log records the user request and task-specific implementation/review prompts
 
 ## 01 — User request
 
-> [@PDF] I want you to build this with proper documentation and code review through automated gates with nice, premium, eye candy frontend if requires, and stored in a public git repository with proper git commit history.
-
 Attachment: Assessment Brief.pdf (Notice 101, four pages).
 
 ## 02 — Independent requirements review
