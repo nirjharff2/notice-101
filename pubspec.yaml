@@ -22,7 +22,7 @@ dependencies:
   shared_preferences: 2.5.6
   connectivity_plus: 7.3.2
   intl: 0.20.3
-  material_ui: 1.13.0
+  material_ui: 1.14.0
 
 dev_dependencies:
   flutter_test:
